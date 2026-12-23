@@ -1,0 +1,29 @@
+# Installation complète en une commande, sans rien configurer :
+#   docker compose up -d --build        puis, pour le code de premier démarrage :  docker compose logs app
+# Réglages facultatifs : fichier .env à côté (voir README.md).
+services:
+  app:
+    build: .
+    pull_policy: build                        # un simple « up -d » après un « git pull » installe la nouvelle version
+    restart: unless-stopped
+    ports: ["127.0.0.1:8000:8000"]            # à publier derrière un proxy HTTPS
+    environment:
+      HELPME_SETUP_PAGE: "true"
+      HELPME_DB_SSLMODE: ${HELPME_DB_SSLMODE:-prefer}   # base éventuelle sur le réseau Docker privé de la machine
+      # adresse des visiteurs : on croit le proxy, qui joint le conteneur par une adresse privée
+      FORWARDED_ALLOW_IPS: 127.0.0.1,10.0.0.0/8,172.16.0.0/12,192.168.0.0/16
+    env_file:
+      - path: .env
+        required: false
+    volumes: ["data:/data"]
+    read_only: true
+    tmpfs: ["/tmp:rw,nosuid,noexec,size=64m"]
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    pids_limit: 256
+    mem_limit: 1g
+    logging:
+      driver: json-file
+      options: {max-size: 5m, max-file: "3"}
+volumes:
+  data:

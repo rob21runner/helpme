@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <title>Help Me</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="session">
+  <!-- 1. Demande d'accord -->
+  <main id="ask">
+    <img class="hero" src="buoy.svg" alt="">
+    <h1 data-tpl="{helper} voudrait vous aider"></h1>
+    <p><span data-tpl="{helper} pourra voir votre écran, utiliser votre souris et votre clavier, copier du texte et vous parler."></span><br>Vous pourrez arrêter à tout moment.</p>
+    <div class="choices">
+      <button id="yes" class="yes" type="button">Oui, je veux bien</button>
+      <button id="no" class="no" type="button">Non merci</button>
+    </div>
+    <p class="countdown" id="countdown" aria-live="polite"></p>
+  </main>
+
+  <!-- 2. Session en cours (petite barre en haut de l'écran) -->
+  <div id="bar" class="bar hidden" role="status">
+    <span class="live" aria-hidden="true"></span>
+    <span class="bar-text" id="bar-text">Connexion…</span>
+    <button id="mic" class="bar-btn" type="button" aria-pressed="true">Micro</button>
+    <button id="stop" class="bar-btn stop" type="button">Arrêter</button>
+  </div>
+
+  <!-- 3. Message de fin -->
+  <main id="bye" class="hidden">
+    <img class="hero" src="buoy.svg" alt="">
+    <h1 id="bye-title">C'est terminé</h1>
+    <p id="bye-text"></p>
+  </main>
+
+  <audio id="voice" autoplay></audio>
+  <script src="i18n.js"></script>
+  <script src="session.js"></script>
+</body>
+</html>

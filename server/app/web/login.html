@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Connexion – Help Me</title>
+  <link rel="icon" href="/brand/logo/helpme-buoy.svg">
+  <link rel="apple-touch-icon" href="/brand/logo/apple-touch-icon.png">
+  <link rel="manifest" href="/app.webmanifest">
+  <link rel="stylesheet" href="/assets/app.css">
+</head>
+<body>
+  <div class="login">
+    <div class="login-card">
+      <a class="logo-link" href="/" aria-label="Help Me, accueil"><img class="logo" src="/brand/logo/helpme-buoy.svg" alt=""></a>
+      <h1 id="card-title">Help Me<span class="brand__dot" data-no-i18n>.</span></h1>
+
+      <div class="invite-banner hidden" id="invite" role="status">
+        <strong id="invite-title"></strong>
+        <span>Vous pourrez voir ses demandes d'aide, lui écrire et prendre la main sur son ordinateur.</span>
+      </div>
+
+      <form id="form">
+        <p id="login-intro">Connectez-vous pour aider vos proches.</p>
+        <label class="field-label">E-mail
+          <input class="field" id="email" type="email" autocomplete="username" required autofocus>
+        </label>
+        <label class="field-label">Mot de passe
+          <input class="field" id="password" type="password" autocomplete="current-password" required>
+        </label>
+        <button class="btn btn--prominent btn--large btn--block" type="submit" id="login-go">Se connecter</button>
+        <button class="btn btn--plain" type="button" id="to-forgot">Mot de passe oublié ?</button>
+        <button class="btn btn--plain hidden" type="button" id="to-register">Je n'ai pas encore de compte</button>
+      </form>
+
+      <!-- mot de passe oublié : un lien est envoyé par e-mail -->
+      <form id="forgot" class="hidden">
+        <p>Indiquez l'adresse de votre compte : nous vous enverrons un lien pour choisir un nouveau mot de passe.</p>
+        <label class="field-label">E-mail
+          <input class="field" id="forgot-email" type="email" autocomplete="username" required>
+        </label>
+        <button class="btn btn--prominent btn--large btn--block" type="submit">Recevoir le lien</button>
+        <button class="btn btn--plain" type="button" id="forgot-back">Retour à la connexion</button>
+      </form>
+
+      <!-- nouveau mot de passe, depuis le lien reçu -->
+      <form id="reset" class="hidden">
+        <p>Choisissez votre nouveau mot de passe. Vos autres appareils seront déconnectés.</p>
+        <label class="field-label">Nouveau mot de passe (10 caractères au moins)
+          <input class="field" id="reset-password" type="password" autocomplete="new-password" minlength="10" required>
+        </label>
+        <button class="btn btn--prominent btn--large btn--block" type="submit">Enregistrer et me connecter</button>
+      </form>
+
+      <form id="register" class="hidden">
+        <p id="register-intro">Créez votre compte d'aidant.</p>
+        <label class="field-label">Votre prénom
+          <input class="field" id="reg-name" autocomplete="given-name" maxlength="80" required>
+        </label>
+        <label class="field-label">E-mail
+          <input class="field" id="reg-email" type="email" autocomplete="email" required>
+        </label>
+        <label class="field-label">Mot de passe (10 caractères au moins)
+          <input class="field" id="reg-password" type="password" autocomplete="new-password" minlength="10" required>
+        </label>
+        <label class="check-row"><input type="checkbox" id="reg-terms" required>
+          <span>J'accepte les conditions d'utilisation et la politique de confidentialité.</span></label>
+        <p class="doc-links">
+          <a href="/legal/terms" target="_blank" rel="noopener">Conditions d'utilisation</a>
+          <a href="/legal/privacy" target="_blank" rel="noopener">Politique de confidentialité</a>
+        </p>
+        <button class="btn btn--prominent btn--large btn--block" type="submit" id="register-go">Créer mon compte et rejoindre</button>
+        <button class="btn btn--plain" type="button" id="to-login">J'ai déjà un compte</button>
+      </form>
+
+      <!-- premier démarrage du serveur : création du premier compte, administrateur -->
+      <form id="setup" class="hidden">
+        <p>Bienvenue ! Créez le premier compte de ce serveur : il en sera l'administrateur.</p>
+        <label class="field-label">Code de démarrage
+          <input class="field" id="setup-code" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="20" required aria-describedby="setup-hint">
+        </label>
+        <p class="sent__hint" id="setup-hint">Ce code est écrit dans le journal du serveur (les « logs »). Il change à chaque redémarrage.</p>
+        <label class="field-label">Votre prénom
+          <input class="field" id="setup-name" autocomplete="given-name" maxlength="80" required>
+        </label>
+        <label class="field-label">E-mail
+          <input class="field" id="setup-email" type="email" autocomplete="username" required>
+        </label>
+        <label class="field-label">Mot de passe (10 caractères au moins)
+          <input class="field" id="setup-password" type="password" autocomplete="new-password" minlength="10" required>
+        </label>
+        <button class="btn btn--prominent btn--large btn--block" type="submit">Créer mon compte</button>
+      </form>
+
+      <!-- lien de confirmation envoyé -->
+      <div class="sent hidden" id="sent" role="status" tabindex="-1">
+        <svg class="sent__icon" aria-hidden="true" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="m4 7 8 6 8-6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <h2>Vérifiez votre boîte mail</h2>
+        <p id="sent-text">Nous vous avons envoyé un lien pour confirmer votre adresse. Ouvrez-le pour activer votre compte : il est valable 24 heures.</p>
+        <p class="sent__hint">Rien reçu ? Regardez dans les courriers indésirables, ou recommencez dans quelques minutes.</p>
+        <button class="btn btn--plain" type="button" id="sent-back">Retour à la connexion</button>
+      </div>
+
+      <!-- ouverture du lien de confirmation -->
+      <div class="sent hidden" id="verifying" role="status">
+        <span class="spinner" aria-hidden="true"></span>
+        <p>Activation de votre compte…</p>
+      </div>
+
+      <p class="error-text" id="error" role="alert"></p>
+      <div class="lang-pick" id="lang"></div>
+      <nav class="legal-links" aria-label="Informations légales">
+        <a href="/legal/notice">Mentions légales</a>
+        <a href="/legal/privacy">Confidentialité</a>
+        <a href="/legal/terms">Conditions</a>
+      </nav>
+    </div>
+  </div>
+  <script src="/assets/i18n.js"></script>
+  <script src="/assets/reveal.js"></script>
+  <script src="/assets/login.js"></script>
+</body>
+</html>

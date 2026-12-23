@@ -1,0 +1,27 @@
+# Secrets et données locales
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+server/data/
+/releases/
+*.sqlite3
+*.db
+
+# Propre à chaque serveur, créée par scripts/build-agent.ps1
+agent/src-tauri/updater.pub
+
+# Python, Node, Rust
+__pycache__/
+*.pyc
+.venv/
+node_modules/
+target/
+agent/src-tauri/gen/
+
+# Système et éditeurs
+.idea/
+.vscode/
+Thumbs.db
+.DS_Store

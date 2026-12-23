@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <title>Messages – Help Me</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="chat">
+  <header class="chat-head">
+    <img src="buoy.svg" alt="">
+    <h1 data-tpl="Discussion avec {helper}"></h1>
+  </header>
+
+  <main class="thread" id="thread" aria-live="polite" aria-label="Messages">
+    <p class="empty hidden" id="empty">Pas encore de message.<br><span data-tpl="Écrivez à {helper}, ou appuyez sur « Parler »."></span></p>
+  </main>
+
+  <footer class="composer">
+    <p class="chat-error hidden" id="error" role="alert"></p>
+    <div class="recording hidden" id="recording" role="status">
+      <span class="rec-dot" aria-hidden="true"></span>
+      <span id="rec-time">0:00</span> <span>— je vous écoute…</span>
+      <button type="button" class="big ghost" id="rec-cancel">Annuler</button>
+      <button type="button" class="big primary" id="rec-send">Envoyer</button>
+    </div>
+    <form id="form" class="write">
+      <textarea id="text" rows="2" maxlength="2000" placeholder="Écrivez votre message ici…" aria-label="Votre message"></textarea>
+      <button type="submit" class="big primary" id="send">Envoyer</button>
+    </form>
+    <div class="actions">
+      <button type="button" class="big" id="talk">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a3 3 0 0 0-3 3v6a3 3 0 0 0 6 0V6a3 3 0 0 0-3-3zm-7 8h2a5 5 0 0 0 10 0h2a7 7 0 0 1-6 6.93V21h-2v-3.07A7 7 0 0 1 5 11z"/></svg>
+        Parler
+      </button>
+      <button type="button" class="big" id="screen">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2h-6v2h3v2H8v-2h3v-2H5a2 2 0 0 1-2-2z"/></svg>
+        Montrer mon écran
+      </button>
+    </div>
+  </footer>
+
+  <div class="viewer hidden" id="viewer" role="dialog" aria-label="Photo">
+    <img id="viewer-img" alt="">
+    <button type="button" class="big primary" id="viewer-close">Fermer</button>
+  </div>
+  <audio id="ding" src="ring.mp3" preload="auto"></audio>
+  <script src="i18n.js"></script>
+  <script src="chat.js"></script>
+</body>
+</html>

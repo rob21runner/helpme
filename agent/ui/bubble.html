@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="bubble side-right">
+  <div class="pill" id="pill" role="button" tabindex="0" aria-label="Demander de l'aide">
+    <div class="logo" id="logo"><img src="buoy.svg" alt=""><span class="badge hidden" id="logo-badge" aria-hidden="true"></span></div>
+    <div class="label" id="label">Demander de l'aide</div>
+    <button class="msg-btn" id="msg-btn" type="button" tabindex="-1" aria-label="Messages">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3h11A2.5 2.5 0 0 1 20 5.5v8a2.5 2.5 0 0 1-2.5 2.5H10l-4.5 4v-4h0A2.5 2.5 0 0 1 4 13.5z"/></svg>
+      <span class="badge hidden" id="msg-badge"></span>
+    </button>
+  </div>
+  <audio id="sent-sound" src="sent.mp3" preload="auto"></audio>
+  <script src="i18n.js"></script>
+  <script src="bubble.js"></script>
+</body>
+</html>

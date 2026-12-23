@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <title>Help Me</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="warn">
+  <main id="box" role="alertdialog" aria-labelledby="w-title" aria-describedby="w-text">
+    <div class="warn-icon" id="w-icon" aria-hidden="true">!</div>
+    <h1 id="w-title"></h1>
+    <p id="w-text"></p>
+    <ul id="w-rules" class="hidden"></ul>
+    <div class="warn-actions" id="w-actions"></div>
+  </main>
+  <audio id="w-sound" src="ring.mp3" preload="auto"></audio>
+  <script src="i18n.js"></script>
+  <script src="alert.js"></script>
+</body>
+</html>

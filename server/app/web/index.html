@@ -1,0 +1,651 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="light dark">
+  <title>Help Me</title>
+  <link rel="icon" href="/brand/logo/helpme-buoy.svg">
+  <link rel="apple-touch-icon" href="/brand/logo/apple-touch-icon.png">
+  <link rel="manifest" href="/app.webmanifest">
+  <link rel="stylesheet" href="/assets/app.css">
+</head>
+<body data-view="list">
+  <!-- Icônes : tracés maison au trait de 1,8 px, assortis au texte. -->
+  <svg width="0" height="0" class="hidden" aria-hidden="true">
+    <symbol id="i-back" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+    <symbol id="i-edit" viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16v4zM13.5 6.5l4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-trash" viewBox="0 0 24 24"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 12a2 2 0 002 2h6a2 2 0 002-2l1-12M9 7V4h6v3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 4v11M7 10l5 5 5-5M5 20h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-control" viewBox="0 0 24 24"><path d="M4 5h16v10H4zM9 19h6M12 15v4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M11 8l4 2.5-2 .5-1 2z" fill="currentColor"/></symbol>
+    <symbol id="i-mic" viewBox="0 0 24 24"><path d="M12 3a3 3 0 00-3 3v6a3 3 0 006 0V6a3 3 0 00-3-3zM5 11a7 7 0 0014 0M12 18v3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-expand" viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-photo" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="9" cy="10" r="1.6" fill="currentColor"/><path d="M4 17l5-5 4 4 3-3 4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
+    <symbol id="i-send" viewBox="0 0 24 24"><path d="M12 19V6M6 11l6-6 6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5v14l11-7z" fill="currentColor"/></symbol>
+    <symbol id="i-pause" viewBox="0 0 24 24"><path d="M7 5h4v14H7zM13 5h4v14h-4z" fill="currentColor"/></symbol>
+    <symbol id="i-wrench" viewBox="0 0 24 24"><path d="M14.5 6.5a4 4 0 005 5l-8.8 8.8a2.1 2.1 0 01-3-3l8.8-8.8a4 4 0 01-2-2zM15 3.5a4 4 0 00-.5 3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l7 3v5c0 4.5-3 8.3-7 10-4-1.7-7-5.5-7-10V6z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M12 8v5M12 16v.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+    <symbol id="i-sparkle" viewBox="0 0 24 24"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z" fill="currentColor"/></symbol>
+    <symbol id="i-gear" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 2.8v2.4M12 18.8v2.4M2.8 12h2.4M18.8 12h2.4M5.5 5.5l1.7 1.7M16.8 16.8l1.7 1.7M5.5 18.5l1.7-1.7M16.8 7.2l1.7-1.7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+    <symbol id="i-people" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M3.5 19c.6-3.2 2.8-5 5.5-5s4.9 1.8 5.5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><circle cx="16.5" cy="8.5" r="2.6" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M16 13.6c2.4 0 4 1.5 4.6 4.4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></symbol>
+    <symbol id="i-person" viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.6" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M5 20c.7-3.9 3.4-6 7-6s6.3 2.1 7 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+    <symbol id="i-open" viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 01-1 1H5a1 1 0 01-1-1V7a1 1 0 011-1h5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  </svg>
+
+  <div class="split">
+    <aside class="sidebar" aria-label="Appareils">
+      <div class="brand"><img src="/brand/logo/helpme-buoy.svg" alt=""><span>Help Me<span class="brand__dot" data-no-i18n>.</span></span></div>
+      <div class="push-card hidden" id="push-card">
+        <strong>Soyez prévenu, même page fermée</strong>
+        <p id="push-card-text">Une notification sur cet appareil dès qu'un proche demande de l'aide.</p>
+        <div class="push-card__actions">
+          <button class="btn btn--plain" id="push-later" type="button">Plus tard</button>
+          <button class="btn btn--tinted" id="push-enable" type="button">Activer</button>
+        </div>
+      </div>
+      <h2 class="t-section">Appareils</h2>
+      <nav class="device-list" id="devices" aria-label="Liste des appareils"></nav>
+      <div class="sidebar-foot">
+        <button class="device-item admin-link hidden" id="admin-open" type="button">
+          <span class="name"><svg aria-hidden="true"><use href="#i-gear"/></svg>Administration</span>
+        </button>
+        <button class="device-item admin-link" id="account-open" type="button">
+          <span class="name"><svg aria-hidden="true"><use href="#i-person"/></svg>Mon compte</span>
+        </button>
+        <button class="btn btn--prominent btn--block" id="add" type="button">
+          <svg aria-hidden="true"><use href="#i-plus"/></svg>Ajouter un appareil
+        </button>
+        <div class="account"><span id="me-name"></span><button class="btn btn--plain" id="logout" type="button">Se déconnecter</button></div>
+        <div class="account-lang" id="lang"></div>
+        <nav class="legal-links" aria-label="Informations légales">
+          <a href="/legal/notice" target="_blank" rel="noopener">Mentions légales</a>
+          <a href="/legal/privacy" target="_blank" rel="noopener">Confidentialité</a>
+          <a href="/legal/terms" target="_blank" rel="noopener">Conditions</a>
+        </nav>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="toolbar" id="toolbar">
+        <button class="icon-btn back" id="back" type="button" aria-label="Retour aux appareils">
+          <svg aria-hidden="true"><use href="#i-back"/></svg>
+        </button>
+        <div class="titles">
+          <h1 id="title">Bonjour</h1>
+          <div class="sub" id="subtitle"></div>
+        </div>
+        <button class="btn btn--tinted hidden" id="repair" type="button">
+          <svg aria-hidden="true"><use href="#i-wrench"/></svg>Réparer
+        </button>
+        <button class="icon-btn hidden" id="share" type="button" aria-label="Partager l'accès" title="Partager l'accès">
+          <svg aria-hidden="true"><use href="#i-people"/></svg>
+        </button>
+        <button class="btn btn--prominent hidden" id="control" type="button">
+          <svg aria-hidden="true"><use href="#i-control"/></svg>Prendre la main
+        </button>
+        <button class="icon-btn hidden" id="rename" type="button" aria-label="Renommer l'appareil" title="Renommer">
+          <svg aria-hidden="true"><use href="#i-edit"/></svg>
+        </button>
+        <button class="icon-btn hidden" id="remove" type="button" aria-label="Retirer l'appareil" title="Retirer">
+          <svg aria-hidden="true"><use href="#i-trash"/></svg>
+        </button>
+      </header>
+
+      <div class="content">
+        <section class="welcome" id="welcome">
+          <img src="/brand/logo/helpme-buoy.svg" alt="">
+          <h2 class="t-title" id="welcome-title">Aidez vos proches en un clic</h2>
+          <p id="welcome-text">Installez Help Me sur l'ordinateur d'un proche : une petite bouée s'affiche sur son écran. Quand il clique dessus, vous recevez une capture de son écran et l'état de sa machine.</p>
+          <button class="btn btn--prominent btn--large" id="welcome-add" type="button">
+            <svg aria-hidden="true"><use href="#i-plus"/></svg>Ajouter un appareil
+          </button>
+        </section>
+
+        <section class="admin-view hidden" id="admin-view" aria-labelledby="admin-title">
+          <h2 class="visually-hidden" id="admin-title">Administration</h2>
+          <div class="adm-bar">
+            <div class="segmented segmented--inline" id="adm-tabs" role="tablist" aria-label="Administration">
+              <button type="button" role="tab" id="adm-t-overview" data-tab="overview" aria-controls="adm-p-overview" aria-selected="true">Vue d'ensemble</button>
+              <button type="button" role="tab" id="adm-t-customers" data-tab="customers" aria-controls="adm-p-customers" aria-selected="false">Comptes</button>
+              <button type="button" role="tab" id="adm-t-settings" data-tab="settings" aria-controls="adm-p-settings" aria-selected="false">Réglages</button>
+            </div>
+            <div class="segmented segmented--inline" id="adm-period" role="radiogroup" aria-label="Période">
+              <button type="button" role="radio" data-days="7" aria-checked="false">7 jours</button>
+              <button type="button" role="radio" data-days="30" aria-checked="true">30 jours</button>
+              <button type="button" role="radio" data-days="90" aria-checked="false">90 jours</button>
+            </div>
+          </div>
+
+          <div id="adm-p-overview" role="tabpanel" aria-labelledby="adm-t-overview">
+            <p class="admin-status" id="ov-status" role="status" aria-live="polite"></p>
+            <div class="kpis" id="ov-kpis"></div>
+            <div class="dash" id="ov-dash"></div>
+          </div>
+
+          <div id="adm-p-customers" role="tabpanel" aria-labelledby="adm-t-customers" class="hidden">
+            <div class="adm-split">
+              <div>
+                <div class="tools">
+                  <input class="search" id="cust-q" type="search" maxlength="100" autocomplete="off" spellcheck="false" placeholder="Nom ou adresse e-mail" aria-label="Rechercher un compte">
+                </div>
+                <div class="list cust-list" id="cust-rows"></div>
+                <div class="list-more">
+                  <p class="t-secondary t-footnote" id="cust-count" role="status" aria-live="polite"></p>
+                  <button class="btn btn--plain hidden" id="cust-more" type="button">Afficher plus</button>
+                </div>
+              </div>
+              <aside class="side" id="cust-detail" aria-label="Fiche du compte">
+                <p class="list-empty">Choisissez un compte pour voir sa fiche.</p>
+              </aside>
+            </div>
+          </div>
+
+          <div id="adm-p-settings" role="tabpanel" aria-labelledby="adm-t-settings" class="hidden">
+
+          <h3 class="t-section">Pré-diagnostic par IA</h3>
+          <div class="list">
+            <label class="list-row switch-row">
+              <span class="k">Proposer l'analyse par IA</span>
+              <input type="checkbox" role="switch" class="switch" id="adm-enabled">
+            </label>
+            <div class="list-row">
+              <span class="k">Moteur</span>
+              <div class="segmented segmented--inline" role="radiogroup" aria-label="Moteur d'analyse">
+                <button type="button" role="radio" id="adm-claude" aria-checked="true">Claude</button>
+                <button type="button" role="radio" id="adm-local" aria-checked="false">Modèle local</button>
+              </div>
+            </div>
+          </div>
+          <p class="list-footnote" id="adm-privacy"></p>
+
+          <div id="adm-claude-group">
+            <h3 class="t-section">Claude (API Anthropic)</h3>
+            <div class="list">
+              <label class="list-row field-row"><span class="k">Première analyse</span>
+                <input class="inline-field" id="adm-model-first" maxlength="60" autocomplete="off" spellcheck="false"></label>
+              <label class="list-row field-row"><span class="k">Cas complexe</span>
+                <input class="inline-field" id="adm-model-complex" maxlength="60" autocomplete="off" spellcheck="false"></label>
+              <label class="list-row field-row"><span class="k">Cas très complexe</span>
+                <input class="inline-field" id="adm-model-expert" maxlength="60" autocomplete="off" spellcheck="false"></label>
+              <div class="list-row"><span class="k">Identifiants</span><span class="v" id="adm-creds"></span></div>
+            </div>
+            <p class="list-footnote">Chaque analyse commence par le premier modèle. Il passe la main à un modèle plus capable seulement si le cas le demande : une analyse compte alors une seule fois dans le quota, au coût des deux appels.</p>
+            <p class="list-footnote">La clé reste dans l'environnement du serveur (ANTHROPIC_API_KEY) : elle n'est jamais enregistrée ni affichée ici.</p>
+          </div>
+
+          <div id="adm-local-group" class="hidden">
+            <h3 class="t-section">Modèle local (Ollama)</h3>
+            <div class="list">
+              <label class="list-row field-row"><span class="k">Adresse du serveur</span>
+                <input class="inline-field" id="adm-local-url" maxlength="200" autocomplete="off" spellcheck="false" placeholder="http://127.0.0.1:11434"></label>
+              <label class="list-row field-row"><span class="k">Modèle</span>
+                <input class="inline-field" id="adm-local-model" maxlength="80" autocomplete="off" spellcheck="false" placeholder="qwen2.5vl:7b"></label>
+            </div>
+            <p class="list-footnote">Il faut un modèle qui lit les images (par exemple qwen2.5vl:7b ou gemma3:12b). Sans carte graphique, une analyse peut prendre plusieurs minutes.</p>
+          </div>
+
+          <div class="admin-actions">
+            <p class="admin-status" id="adm-status" role="status" aria-live="polite"></p>
+            <button class="btn btn--tinted" id="adm-test" type="button">Tester</button>
+            <button class="btn btn--prominent" id="adm-save" type="button" disabled>Enregistrer</button>
+          </div>
+
+          <h3 class="t-section">Limites de l'IA</h3>
+          <div class="list">
+            <label class="list-row field-row"><span class="k">Analyses par ordinateur et par mois</span>
+              <input class="inline-field" id="adm-quota" type="number" min="0" max="10000" step="1" inputmode="numeric"></label>
+            <label class="list-row field-row"><span class="k">Dépense maximale par jour (USD)</span>
+              <input class="inline-field" id="adm-budget" type="number" min="0" max="100000" step="0.5" inputmode="decimal"></label>
+          </div>
+          <p class="list-footnote">0 = sans limite. Au-delà du quota, l'ordinateur n'est plus analysé jusqu'au mois suivant ; au-delà du budget, plus aucune analyse jusqu'au lendemain (minuit UTC).</p>
+          <div class="admin-actions">
+            <p class="admin-status" id="adm-limits-status" role="status" aria-live="polite"></p>
+            <button class="btn btn--prominent" id="adm-limits-save" type="button" disabled>Enregistrer</button>
+          </div>
+
+          <h3 class="t-section">Coûts de l'IA</h3>
+          <div class="list" id="adm-costs"></div>
+          <p class="list-footnote">Calculés à partir des tokens facturés et des tarifs publics de chaque modèle, hors taxes.</p>
+
+          <h3 class="t-section">Relais de connexion</h3>
+          <div class="list">
+            <div class="list-row"><span class="k">Relais utilisé</span><span class="v" id="adm-relay-kind"></span></div>
+            <label class="list-row field-row"><span class="k">Durée d'une prise en main relayée (minutes)</span>
+              <input class="inline-field" id="adm-relay-session" type="number" min="0" max="1440" step="5" inputmode="numeric"></label>
+            <label class="list-row field-row"><span class="k">Temps relayé par aidant et par mois (heures)</span>
+              <input class="inline-field" id="adm-relay-month" type="number" min="0" max="744" step="1" inputmode="numeric"></label>
+            <label class="list-row field-row"><span class="k">M'alerter quand le mois atteint (Go)</span>
+              <input class="inline-field" id="adm-relay-gb" type="number" min="0" max="1000000" step="50" inputmode="numeric"></label>
+          </div>
+          <p class="list-footnote">0 = sans limite. Le relais ne sert que quand la connexion directe est impossible, souvent en 4G ou en 5G ; les connexions directes ne sont jamais limitées. Vous êtes aussi alerté à 80 % puis à 100 % du temps d'un aidant.</p>
+          <div class="admin-actions">
+            <p class="admin-status" id="adm-relay-status" role="status" aria-live="polite"></p>
+            <button class="btn btn--prominent" id="adm-relay-save" type="button" disabled>Enregistrer</button>
+          </div>
+
+          <h3 class="t-section">Conformité</h3>
+          <div class="list" id="adm-legal"></div>
+          <p class="list-footnote">L'identité de l'exploitant s'affiche dans les mentions légales, la politique de confidentialité et les conditions. Elle se règle dans l'environnement du serveur (HELPME_LEGAL_*, HELPME_SMTP_*).</p>
+
+          </div>
+        </section>
+
+        <section class="admin-view hidden" id="account-view" aria-labelledby="account-title">
+          <h2 class="visually-hidden" id="account-title">Mon compte</h2>
+          <h3 class="t-section">Profil</h3>
+          <div class="list">
+            <div class="list-row"><span class="k">Nom</span><span class="v" id="acc-name"></span></div>
+            <div class="list-row"><span class="k">E-mail</span><span class="v" id="acc-email"></span></div>
+            <button class="list-row row-link" type="button" id="acc-password">
+              <span class="k" id="acc-password-label">Changer le mot de passe</span>
+            </button>
+          </div>
+          <h3 class="t-section">Notifications</h3>
+          <div class="list">
+            <label class="list-row switch-row"><span class="k">Me prévenir sur cet appareil</span>
+              <input type="checkbox" role="switch" class="switch" id="push-switch"></label>
+            <button class="list-row row-link hidden" type="button" id="push-test"><span class="k">Envoyer un essai</span></button>
+          </div>
+          <p class="list-footnote" id="push-note" role="status"></p>
+          <div class="list hidden" id="channels">
+            <div id="channel-list"></div>
+            <button class="list-row row-link" type="button" id="channel-add">
+              <span class="k">Être aussi prévenu ailleurs</span><svg aria-hidden="true"><use href="#i-plus"/></svg>
+            </button>
+          </div>
+          <p class="list-footnote" id="channels-note" role="status"></p>
+          <h3 class="t-section">Mes données</h3>
+          <div class="list">
+            <a class="list-row row-link" href="/api/me/export" download id="acc-export">
+              <span class="k">Télécharger toutes mes données</span><svg aria-hidden="true"><use href="#i-open"/></svg>
+            </a>
+            <button class="list-row row-link danger" type="button" id="acc-delete">
+              <span class="k">Supprimer mon compte</span>
+            </button>
+          </div>
+          <p class="list-footnote" id="acc-retention"></p>
+          <h3 class="t-section">Documents</h3>
+          <div class="list">
+            <a class="list-row row-link" href="/legal/privacy" target="_blank" rel="noopener"><span class="k">Politique de confidentialité</span><svg aria-hidden="true"><use href="#i-open"/></svg></a>
+            <a class="list-row row-link" href="/legal/terms" target="_blank" rel="noopener"><span class="k">Conditions d'utilisation</span><svg aria-hidden="true"><use href="#i-open"/></svg></a>
+            <a class="list-row row-link" href="/legal/notice" target="_blank" rel="noopener"><span class="k">Mentions légales</span><svg aria-hidden="true"><use href="#i-open"/></svg></a>
+          </div>
+          <p class="list-footnote" id="acc-terms"></p>
+        </section>
+
+        <section class="alerts hidden" id="alerts" aria-live="assertive" aria-label="Alertes de sécurité"></section>
+
+        <div class="segmented hidden" id="device-tabs" role="tablist" aria-label="Affichage">
+          <button type="button" role="tab" id="tab-requests" aria-controls="device-view" aria-selected="true">Demandes d'aide</button>
+          <button type="button" role="tab" id="tab-messages" aria-controls="messages-view" aria-selected="false">Messages<span class="seg-badge hidden" id="tab-messages-badge"></span></button>
+        </div>
+
+        <section class="messages-view hidden" id="messages-view" role="tabpanel" aria-labelledby="tab-messages">
+          <div class="thread-box">
+            <div class="thread" id="thread" role="log" aria-live="polite" aria-label="Conversation"></div>
+            <form class="composer" id="composer">
+              <button class="icon-btn" type="button" id="msg-image" aria-label="Envoyer une image" title="Envoyer une image">
+                <svg aria-hidden="true"><use href="#i-photo"/></svg>
+              </button>
+              <input type="file" id="msg-image-file" accept="image/png,image/jpeg" class="hidden">
+              <div class="composer-field">
+                <textarea id="msg-text" rows="1" maxlength="2000" placeholder="Message" aria-label="Message"></textarea>
+                <div class="rec-bar hidden" id="rec-bar" role="status"><span class="rec-dot" aria-hidden="true"></span><span id="rec-time">0:00</span><span class="t-secondary">Enregistrement…</span>
+                  <button type="button" class="btn btn--plain" id="rec-cancel">Annuler</button></div>
+              </div>
+              <button class="icon-btn" type="button" id="msg-voice" aria-label="Enregistrer un message vocal" title="Message vocal">
+                <svg aria-hidden="true"><use href="#i-mic"/></svg>
+              </button>
+              <button class="send-btn" type="submit" id="msg-send" aria-label="Envoyer" disabled>
+                <svg aria-hidden="true"><use href="#i-send"/></svg>
+              </button>
+            </form>
+          </div>
+          <p class="msg-error hidden" id="msg-error" role="alert"></p>
+        </section>
+
+        <section class="device-view hidden" id="device-view" role="tabpanel" aria-labelledby="tab-requests">
+          <div>
+            <h2 class="t-section">Demandes d'aide</h2>
+            <div class="list" id="requests" role="list"></div>
+          </div>
+          <article class="snapshot" id="snapshot" aria-live="polite"></article>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <!-- Prise de contrôle -->
+  <section class="remote hidden" id="remote" aria-label="Prise de contrôle">
+    <header class="remote-bar">
+      <div class="titles">
+        <strong id="remote-title"></strong>
+        <span class="remote-status" id="remote-status" role="status"></span>
+      </div>
+      <button class="btn btn--tinted remote-only hidden" id="remote-mic" type="button" aria-pressed="true">
+        <svg aria-hidden="true"><use href="#i-mic"/></svg><span>Micro</span>
+      </button>
+      <button class="btn btn--tinted hidden" id="remote-elevate" type="button"
+              title="Pour voir et utiliser les fenêtres « Voulez-vous autoriser… » et les programmes administrateur">
+        Fenêtres administrateur
+      </button>
+      <button class="btn btn--tinted remote-only hidden" id="remote-full" type="button">
+        <svg aria-hidden="true"><use href="#i-expand"/></svg>Plein écran
+      </button>
+      <button class="btn btn--destructive" id="remote-end" type="button">Terminer</button>
+    </header>
+    <div class="stage" id="stage" tabindex="0" aria-label="Écran distant : la souris et le clavier sont transmis">
+      <video id="remote-video" autoplay playsinline muted></video>
+      <img id="secure-frame" class="secure-frame hidden" alt="Fenêtre administrateur sur l'ordinateur distant">
+      <div class="stage-msg" id="stage-msg">
+        <img src="/brand/logo/helpme-buoy.svg" alt="">
+        <p id="stage-text"></p>
+        <button class="btn btn--prominent hidden" id="remote-play" type="button">Afficher l'écran</button>
+        <button class="btn btn--tinted hidden" id="remote-close" type="button">Fermer</button>
+      </div>
+      <!-- texte copié sur l'ordinateur, quand le navigateur demande un clic pour le garder -->
+      <div class="remote-clip hidden" id="remote-clip" role="status">
+        <p><strong>Copié sur l'ordinateur</strong><span id="remote-clip-text"></span></p>
+        <button class="btn btn--tinted" id="remote-clip-keep" type="button">Copier ici</button>
+        <button class="btn btn--tinted" id="remote-clip-close" type="button" aria-label="Fermer"><span data-no-i18n aria-hidden="true">×</span></button>
+      </div>
+      <span class="touch-dot hidden" id="touch-dot" aria-hidden="true"></span>
+      <ul class="touch-help hidden" id="touch-help">
+        <li><strong>Toucher</strong> pour cliquer</li>
+        <li><strong>Glisser</strong> pour faire défiler</li>
+        <li><strong>Appui long</strong> pour le clic droit, ou pour déplacer</li>
+        <li><strong>Deux doigts</strong> pour agrandir</li>
+      </ul>
+    </div>
+    <!-- téléphone et tablette : clavier et touches utiles -->
+    <div class="touch-bar hidden" id="touch-bar" role="toolbar" aria-label="Clavier et raccourcis">
+      <textarea id="touch-type" class="touch-type" rows="1" aria-label="Texte à taper sur l'ordinateur" tabindex="-1"
+                autocapitalize="off" autocomplete="off" autocorrect="off" spellcheck="false" enterkeyhint="enter"></textarea>
+      <button class="btn btn--tinted" id="touch-keyboard" type="button" aria-pressed="false">Clavier</button>
+      <div class="touch-keys">
+        <button class="btn btn--tinted" id="touch-paste" type="button">Coller</button>
+        <button class="btn btn--tinted" type="button" data-keys="ctrl+c">Copier</button>
+        <button class="btn btn--tinted" type="button" data-keys="Enter">Entrée</button>
+        <button class="btn btn--tinted" type="button" data-keys="Escape">Échap</button>
+        <button class="btn btn--tinted" type="button" data-keys="Tab">Tab</button>
+        <button class="btn btn--tinted" type="button" data-keys="ArrowLeft" aria-label="Flèche gauche">←</button>
+        <button class="btn btn--tinted" type="button" data-keys="ArrowUp" aria-label="Flèche haut">↑</button>
+        <button class="btn btn--tinted" type="button" data-keys="ArrowDown" aria-label="Flèche bas">↓</button>
+        <button class="btn btn--tinted" type="button" data-keys="ArrowRight" aria-label="Flèche droite">→</button>
+        <button class="btn btn--tinted" type="button" data-keys="Delete">Suppr</button>
+        <button class="btn btn--tinted" type="button" data-keys="ctrl+a">Tout sélectionner</button>
+        <button class="btn btn--tinted" type="button" data-keys="ctrl+z">Annuler la frappe</button>
+        <button class="btn btn--tinted" type="button" data-keys="MetaLeft">Menu Démarrer</button>
+        <button class="btn btn--tinted" type="button" data-keys="alt+F4">Fermer la fenêtre</button>
+      </div>
+    </div>
+    <audio id="remote-audio" autoplay></audio>
+  </section>
+
+  <!-- Ajouter un appareil -->
+  <dialog id="add-dialog" aria-labelledby="add-title">
+    <form class="sheet" id="add-name" method="dialog">
+      <h2 id="add-title">Ajouter un appareil</h2>
+      <p>Donnez-lui un nom que vous reconnaîtrez, comme « PC de Mamie ».</p>
+      <label class="field-label">Nom de l'appareil
+        <input class="field" id="add-label" maxlength="80" autocomplete="off" placeholder="PC de Mamie" required>
+      </label>
+      <div class="actions">
+        <button class="btn btn--tinted" value="cancel" formnovalidate type="submit">Annuler</button>
+        <button class="btn btn--prominent" id="add-next" type="button">Continuer</button>
+      </div>
+    </form>
+
+    <div class="sheet hidden" id="add-how">
+      <h2 data-tpl="Installer Help Me sur « {name} »"></h2>
+      <div class="choice" id="installer-choice">
+        <button class="btn btn--prominent btn--large btn--block" id="download" type="button">
+          <svg aria-hidden="true"><use href="#i-download"/></svg>Télécharger l'installeur
+        </button>
+        <p class="note" id="installer-note">Ouvrez ce fichier sur l'ordinateur de votre proche, ou envoyez-le-lui. Il s'installe et se connecte tout seul : rien à taper.</p>
+        <button class="btn btn--plain" id="show-code" type="button">Help Me est déjà installé ? Obtenir un code</button>
+      </div>
+      <p class="error-text hidden" id="add-error" role="alert"></p>
+      <div class="actions"><button class="btn btn--tinted" id="add-cancel" type="button">Annuler</button></div>
+    </div>
+
+    <div class="sheet hidden" id="add-downloaded">
+      <img class="sheet-icon" src="/brand/logo/helpme-buoy.svg" alt="">
+      <h2>Installeur téléchargé</h2>
+      <ol class="steps">
+        <li data-tpl="Ouvrez {file} sur l'ordinateur de votre proche." data-bold="file"></li>
+        <li>Une fenêtre bleue « Windows a protégé votre ordinateur » apparaît ? C'est normal : Windows ne connaît pas encore notre installeur. Cliquez sur « Informations complémentaires », puis sur « Exécuter quand même ».</li>
+        <li>Suivez l'installation : Help Me s'ouvre et se connecte à votre compte.</li>
+        <li>La bouée apparaît sur le côté de son écran. C'est prêt.</li>
+      </ol>
+      <p class="note" data-tpl="Ce fichier marche une seule fois, pendant {ttl}. L'appareil apparaîtra ici dès qu'il sera connecté."></p>
+      <div class="actions"><button class="btn btn--prominent" data-close type="button">Terminé</button></div>
+    </div>
+
+    <div class="sheet hidden" id="add-code">
+      <h2>Code d'appairage</h2>
+      <p data-tpl="Dans la fenêtre Help Me de l'ordinateur à aider, tapez ce code. Il marche une seule fois, pendant {ttl}."></p>
+      <div class="code" id="code"></div>
+      <p class="t-secondary">Quelqu'un d'autre s'occupe déjà de cet ordinateur ? Sur celui-ci, faites un clic droit sur la bouée, choisissez « Changer d'aidant », puis tapez ce code.</p>
+      <div class="actions"><button class="btn btn--prominent" data-close type="button">Terminé</button></div>
+    </div>
+  </dialog>
+
+  <!-- Réparer -->
+  <dialog id="repair-dialog" aria-labelledby="repair-title">
+    <form class="sheet sheet--wide" method="dialog">
+      <h2 id="repair-title" data-tpl="Réparer « {name} »"></h2>
+      <p class="t-secondary" id="repair-intro"></p>
+      <div class="list" id="repair-list" role="list"></div>
+      <div class="repair-app hidden" id="repair-app">
+        <label class="field-label" for="repair-app-name">Programme à fermer</label>
+        <div class="repair-app-row">
+          <input class="field" id="repair-app-name" list="repair-app-options" maxlength="80" placeholder="WINWORD.EXE" autocomplete="off">
+          <datalist id="repair-app-options"></datalist>
+          <button class="btn btn--prominent" id="repair-app-go" type="button">Fermer ce programme</button>
+        </div>
+      </div>
+      <h3 class="t-section">Dernières réparations</h3>
+      <div class="list" id="repair-history"></div>
+      <p class="msg-error hidden" id="repair-error" role="alert"></p>
+      <div class="actions">
+        <button class="btn btn--tinted" value="cancel" type="submit">Fermer</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- Renommer -->
+  <dialog id="rename-dialog" aria-labelledby="rename-title">
+    <form class="sheet" id="rename-form" method="dialog">
+      <h2 id="rename-title">Renommer l'appareil</h2>
+      <label class="field-label">Nom
+        <input class="field" id="rename-label" maxlength="80" autocomplete="off" required>
+      </label>
+      <div class="actions">
+        <button class="btn btn--tinted" value="cancel" formnovalidate type="submit">Annuler</button>
+        <button class="btn btn--prominent" id="rename-go" type="button">Renommer</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- Retirer -->
+  <dialog id="remove-dialog" role="alertdialog" aria-labelledby="remove-title" aria-describedby="remove-text">
+    <form class="sheet" method="dialog">
+      <h2 id="remove-title" data-tpl="Retirer « {name} » ?"></h2>
+      <p id="remove-text">Cet ordinateur ne pourra plus vous envoyer de demande d'aide et la bouée disparaîtra de son écran. Pour le reconnecter, il faudra l'ajouter à nouveau.</p>
+      <div class="actions">
+        <button class="btn btn--tinted" value="cancel" type="submit" autofocus>Annuler</button>
+        <button class="btn btn--destructive" id="remove-go" type="button">Retirer</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="confirm-dialog" role="alertdialog" aria-labelledby="confirm-title" aria-describedby="confirm-text">
+    <form class="sheet" method="dialog">
+      <h2 id="confirm-title"></h2>
+      <p id="confirm-text"></p>
+      <div class="actions">
+        <button class="btn btn--tinted" value="cancel" type="submit" autofocus>Annuler</button>
+        <button class="btn btn--destructive" id="confirm-go" type="button"></button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- Autres notifications : en ajouter une, la régler -->
+  <dialog id="channel-add-dialog" aria-labelledby="channel-add-title">
+    <form class="sheet" id="channel-add-form" method="dialog">
+      <h2 id="channel-add-title">Être aussi prévenu ailleurs</h2>
+      <p>Demandes d'aide, messages et alertes. Le texte des messages et les captures d'écran n'y figurent jamais.</p>
+      <div class="list list--inset" id="channel-kinds">
+        <button class="list-row row-link" type="button" id="channel-email"><span class="k">Par e-mail</span><span class="v" id="channel-email-to"></span></button>
+        <a class="list-row row-link hidden" id="channel-discord" href="/api/notifications/discord/start?to=channel"><span class="k">Dans un salon Discord</span><svg aria-hidden="true"><use href="#i-open"/></svg></a>
+        <a class="list-row row-link hidden" id="channel-dm" href="/api/notifications/discord/start?to=dm"><span class="k">En message privé Discord</span><svg aria-hidden="true"><use href="#i-open"/></svg></a>
+      </div>
+      <div class="hidden" id="channel-webhook">
+        <label class="field-label">Salon Discord : adresse du webhook
+          <input class="field" id="channel-url" type="url" inputmode="url" maxlength="300" autocomplete="off" spellcheck="false" placeholder="https://discord.com/api/webhooks/…">
+        </label>
+        <p class="note">Dans Discord : Modifier le salon, Intégrations, Webhooks, Nouveau webhook, puis Copier l'URL du webhook.</p>
+      </div>
+      <p class="msg-error hidden" id="channel-add-error" role="alert"></p>
+      <div class="actions">
+        <button class="btn btn--tinted" value="cancel" formnovalidate type="submit">Annuler</button>
+        <button class="btn btn--prominent hidden" id="channel-url-go" type="button">Ajouter ce salon</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="channel-dialog" aria-labelledby="channel-title">
+    <form class="sheet" id="channel-form" method="dialog">
+      <h2 id="channel-title"></h2>
+      <p id="channel-text"></p>
+      <label class="field-label" id="channel-name-row">Nom
+        <input class="field" id="channel-name" maxlength="80" autocomplete="off">
+      </label>
+      <div class="list list--inset">
+        <label class="list-row switch-row"><span class="k">Demandes d'aide</span><input type="checkbox" role="switch" class="switch" id="channel-help"></label>
+        <label class="list-row switch-row"><span class="k">Messages</span><input type="checkbox" role="switch" class="switch" id="channel-message"></label>
+        <label class="list-row switch-row"><span class="k">Alertes de sécurité</span><input type="checkbox" role="switch" class="switch" id="channel-alert"></label>
+      </div>
+      <div class="list list--inset">
+        <label class="list-row switch-row"><span class="k">Seulement quand Help Me n'est pas à l'écran</span><input type="checkbox" role="switch" class="switch" id="channel-away"></label>
+      </div>
+      <div class="list list--inset">
+        <button class="list-row row-link" type="button" id="channel-test"><span class="k">Envoyer un essai</span></button>
+        <button class="list-row row-link danger" type="button" id="channel-remove"><span class="k">Ne plus être prévenu ici</span></button>
+      </div>
+      <p class="note" id="channel-status" role="status"></p>
+      <div class="actions">
+        <button class="btn btn--tinted" value="cancel" formnovalidate type="submit">Annuler</button>
+        <button class="btn btn--prominent" id="channel-save" type="submit" value="save">Enregistrer</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- Conditions à accepter (première connexion, ou nouvelle version) -->
+  <dialog id="terms-dialog" aria-labelledby="terms-title" aria-describedby="terms-text">
+    <form class="sheet" id="terms-form">
+      <h2 id="terms-title">Conditions d'utilisation</h2>
+      <p id="terms-text">Avant de continuer, prenez connaissance des conditions d'utilisation et de la politique de confidentialité de Help Me : elles disent ce que le service fait des données de vos proches et de vous.</p>
+      <p class="doc-links">
+        <a href="/legal/terms" target="_blank" rel="noopener">Conditions d'utilisation</a>
+        <a href="/legal/privacy" target="_blank" rel="noopener">Politique de confidentialité</a>
+      </p>
+      <label class="check-row"><input type="checkbox" id="terms-check" required>
+        <span>J'ai lu et j'accepte les conditions d'utilisation et la politique de confidentialité.</span></label>
+      <label class="check-row"><input type="checkbox" id="terms-consent" required>
+        <span>J'installerai Help Me uniquement avec l'accord de la personne que j'aide.</span></label>
+      <div class="actions">
+        <button class="btn btn--tinted" id="terms-logout" type="button">Se déconnecter</button>
+        <button class="btn btn--prominent" id="terms-go" type="submit" disabled>Accepter et continuer</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- Mot de passe -->
+  <dialog id="password-dialog" aria-labelledby="password-title">
+    <form class="sheet" id="password-form">
+      <h2 id="password-title">Changer le mot de passe</h2>
+      <p class="t-secondary">Les autres appareils connectés à votre compte seront déconnectés.</p>
+      <label class="field-label">Mot de passe actuel
+        <input class="field" id="pw-current" type="password" autocomplete="current-password" required></label>
+      <label class="field-label">Nouveau mot de passe (10 caractères au moins)
+        <input class="field" id="pw-new" type="password" autocomplete="new-password" minlength="10" required></label>
+      <p class="error-text" id="password-error" role="alert"></p>
+      <div class="actions">
+        <button class="btn btn--tinted" id="password-cancel" type="button">Annuler</button>
+        <button class="btn btn--prominent" id="password-go" type="submit">Enregistrer</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- Suppression du compte -->
+  <dialog id="delete-dialog" role="alertdialog" aria-labelledby="delete-title" aria-describedby="delete-text">
+    <form class="sheet" id="delete-form">
+      <h2 id="delete-title">Supprimer votre compte ?</h2>
+      <p id="delete-text"><span>Votre compte, vos ordinateurs et toutes leurs données (demandes d'aide, captures, messages, alertes) seront effacés définitivement. Help Me sera déconnecté de ces ordinateurs.</span>
+        <span>C'est irréversible : téléchargez d'abord vos données si vous voulez les garder.</span></p>
+      <label class="field-label"><span id="delete-label">Mot de passe</span>
+        <input class="field" id="delete-password" type="password" autocomplete="current-password" required></label>
+      <p class="error-text" id="delete-error" role="alert"></p>
+      <div class="actions">
+        <button class="btn btn--tinted" id="delete-cancel" type="button" autofocus>Annuler</button>
+        <button class="btn btn--destructive hold" id="delete-go" type="button" aria-describedby="delete-hold-help">
+          <span class="hold__fill" aria-hidden="true"></span><span class="hold__label">Maintenir pour supprimer</span></button>
+      </div>
+      <p class="t-footnote t-secondary hold-help" id="delete-hold-help">Maintenez le bouton enfoncé deux secondes pour confirmer. Relâchez pour annuler.</p>
+    </form>
+  </dialog>
+
+  <!-- Partager l'accès -->
+  <dialog id="share-dialog" aria-labelledby="share-title">
+    <form class="sheet sheet--wide" method="dialog">
+      <h2 id="share-title" data-tpl="Partager « {name} »"></h2>
+      <p class="t-secondary" id="share-intro">Les aidants invités voient les demandes d'aide, échangent des messages et peuvent prendre la main ou lancer une réparation. Vous seul pouvez renommer, retirer ou partager cet ordinateur.</p>
+      <h3 class="t-section">Aidants</h3>
+      <div class="list" id="share-members" role="list"></div>
+      <div id="share-owner-tools">
+        <h3 class="t-section">Inviter un aidant</h3>
+        <div class="list" id="share-invites" role="list"></div>
+        <div class="share-new">
+          <input class="field" id="share-note" maxlength="80" autocomplete="off" placeholder="Pour qui ? (facultatif)">
+          <button class="btn btn--prominent" id="share-create" type="button">Créer un lien d'invitation</button>
+        </div>
+        <div class="share-link hidden" id="share-link">
+          <input class="field" id="share-url" readonly aria-label="Lien d'invitation" data-no-i18n>
+          <button class="btn btn--tinted" id="share-copy" type="button">Copier le lien</button>
+          <p class="t-secondary">Envoyez ce lien par SMS ou par e-mail. Il ne fonctionne qu'une fois, pendant 7 jours.</p>
+        </div>
+      </div>
+      <p class="msg-error hidden" id="share-error" role="alert"></p>
+      <div class="actions">
+        <button class="btn btn--tinted" value="cancel" type="submit">Fermer</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- Rejoindre (lien d'invitation ouvert en étant connecté) -->
+  <dialog id="join-dialog" aria-labelledby="join-title">
+    <form class="sheet" method="dialog">
+      <h2 id="join-title"></h2>
+      <p>Vous pourrez voir ses demandes d'aide, lui écrire et prendre la main sur son ordinateur.</p>
+      <p class="msg-error hidden" id="join-error" role="alert"></p>
+      <div class="actions">
+        <button class="btn btn--tinted" value="cancel" type="submit">Plus tard</button>
+        <button class="btn btn--prominent" id="join-go" type="button">Rejoindre</button>
+      </div>
+    </form>
+  </dialog>
+
+  <audio id="ding" src="/brand/sounds/helpme_notification_zen.mp3" preload="auto"></audio>
+  <audio id="snd-start" src="/brand/sounds/helpme_start_control_zen.mp3" preload="auto"></audio>
+  <audio id="snd-end" src="/brand/sounds/helpme_end_control_zen.mp3" preload="auto"></audio>
+  <script src="/assets/i18n.js"></script>
+  <script src="/assets/reveal.js"></script>
+  <script src="/assets/app.js"></script>
+  <script src="/assets/touch.js"></script>
+  <script src="/assets/admin.js"></script>
+</body>
+</html>

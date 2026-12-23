@@ -1,0 +1,22 @@
+{
+  "$schema": "../gen/schemas/desktop-schema.json",
+  "identifier": "default",
+  "description": "Permissions des fen\u00c3\u00aatres de Help Me",
+  "windows": [
+    "bubble",
+    "setup",
+    "transfer",
+    "session",
+    "chat",
+    "alert",
+    "notice"
+  ],
+  "permissions": [
+    "core:default",
+    "core:window:allow-close",
+    "core:window:allow-set-size",
+    "core:window:allow-center",
+    "core:window:allow-minimize",
+    "core:window:allow-unminimize"
+  ]
+}

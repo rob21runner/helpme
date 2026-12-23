@@ -1,0 +1,18 @@
+# Liste blanche : seul ce qui sert au serveur entre dans l'image (jamais .env, server/data ni les clés).
+*
+!LICENSE.md
+!server/pyproject.toml
+!server/uv.lock
+!server/app
+!brand/font/dist
+!brand/sounds
+!brand/logo
+**/__pycache__
+**/*.pyc
+**/.env*
+**/*.db
+**/*.pem
+**/*.key
+**/*.p8
+# ligne littérale, après toute réinclusion : certains outils la vérifient avant de construire
+.env
